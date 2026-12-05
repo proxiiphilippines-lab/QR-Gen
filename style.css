@@ -175,6 +175,21 @@ h1 span {
   color: #9aa3b2;
 }
 
+.ad-slot-top {
+  height: 90px;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+}
+
+.ad-slot-top iframe {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 0;
+}
+
 .ad-label {
   position: absolute;
   top: 10px;
