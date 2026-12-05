@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create a custom QR code for a website, text, or Wi-Fi network. Preview and download it as a crisp PNG or SVG."
+    />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Proxii — Free QR Code Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Proxii home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4z" stroke="currentColor" stroke-width="3" />
+            <path d="M20 19h3v3h-3zM25 24h3v4h-3zM18 25h4v3h-4zM25 18h3v3h-3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Proxii</span>
+      </a>
+      <div class="header-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        Free forever <span class="note-divider">·</span> No sign-up needed
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> YOUR IDEAS, ONE SCAN AWAY</div>
+        <h1 id="page-title">Make a QR code<br class="mobile-break" /> <span>that feels like you.</span></h1>
+        <p class="hero-copy">Create a polished, ready-to-share QR code in seconds. No account, no watermark, just scan and go.</p>
+      </section>
+
+      <div class="ad-slot ad-slot-top" aria-label="Advertisement space">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <span class="ad-message">A little space for something useful</span>
+        <span class="ad-size">728 × 90</span>
+      </div>
+
+      <section class="generator" aria-label="QR code generator">
+        <div class="editor-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">STEP 01</span>
+              <h2>What should it open?</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            </span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="QR code content type">
+            <button class="tab is-active" id="tab-website" type="button" role="tab" aria-selected="true" aria-controls="panel-website" data-kind="website">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M3.5 10h13M10 3c2 2 3 4.3 3 7s-1 5-3 7c-2-2-3-4.3-3-7s1-5 3-7Z" /></svg>
+              Website
+            </button>
+            <button class="tab" id="tab-text" type="button" role="tab" aria-selected="false" aria-controls="panel-text" data-kind="text" tabindex="-1">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M10 5v11M7 16h6" /></svg>
+              Plain text
+            </button>
+            <button class="tab" id="tab-wifi" type="button" role="tab" aria-selected="false" aria-controls="panel-wifi" data-kind="wifi" tabindex="-1">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7.5a11 11 0 0 1 15 0M5.5 10.5a6.7 6.7 0 0 1 9 0M8.2 13.3a2.8 2.8 0 0 1 3.6 0M10 16.3h.01" /></svg>
+              Wi-Fi
+            </button>
+          </div>
+
+          <div class="form-area">
+            <div class="form-panel" id="panel-website" role="tabpanel" aria-labelledby="tab-website">
+              <label for="website-input">Website URL</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">↗</span>
+                <input id="website-input" type="text" inputmode="url" autocomplete="url" value="https://example.com" placeholder="https://yourwebsite.com" />
+              </div>
+              <p class="field-hint">We'll add https:// if you leave it out.</p>
+            </div>
+
+            <div class="form-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+              <label for="text-input">Your message</label>
+              <textarea id="text-input" rows="4" maxlength="1500" placeholder="Type a note, address, or anything you'd like to share..."></textarea>
+              <p class="field-hint">Keep it short for a simpler, easier-to-scan code.</p>
+            </div>
+
+            <div class="form-panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi" hidden>
+              <label for="ssid-input">Network name (SSID)</label>
+              <input id="ssid-input" type="text" autocomplete="off" placeholder="e.g. Studio Guest Wi-Fi" />
+              <div class="field-row">
+                <div class="field-grow">
+                  <label for="password-input">Password</label>
+                  <input id="password-input" type="password" autocomplete="new-password" placeholder="Your Wi-Fi password" />
+                </div>
+                <div class="field-security">
+                  <label for="encryption-input">Security</label>
+                  <select id="encryption-input">
+                    <option value="WPA">WPA / WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">None</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-hint">Guests can scan to join without typing the password.</p>
+            </div>
+          </div>
+
+          <div class="section-rule"></div>
+          <div class="panel-heading customization-heading">
+            <div>
+              <span class="step-label">STEP 02</span>
+              <h2>Make it yours</h2>
+            </div>
+            <span class="heading-icon palette-icon" aria-hidden="true">✳</span>
+          </div>
+
+          <div class="color-row">
+            <label class="color-control" for="foreground-input">
+              <span class="color-swatch"><input id="foreground-input" type="color" value="#172234" aria-label="QR foreground color" /></span>
+              <span><strong>Code color</strong><small>Foreground</small></span>
+            </label>
+            <label class="color-control" for="background-input">
+              <span class="color-swatch"><input id="background-input" type="color" value="#ffffff" aria-label="QR background color" /></span>
+              <span><strong>Background</strong><small>Keep it light for scanning</small></span>
+            </label>
+          </div>
+
+          <div class="field-row settings-row">
+            <div class="field-grow">
+              <label for="size-input">Export size</label>
+              <div class="select-wrap">
+                <select id="size-input">
+                  <option value="200">Small · 200 × 200 px</option>
+                  <option value="300" selected>Medium · 300 × 300 px</option>
+                  <option value="400">Large · 400 × 400 px</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">⌄</span>
+              </div>
+            </div>
+            <div class="field-grow logo-field">
+              <label for="logo-input">Center logo <span class="optional">(optional)</span></label>
+              <label class="upload-button" for="logo-input">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v3A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span id="logo-name">Upload an image</span>
+                <input id="logo-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+              </label>
+              <button class="remove-logo" id="remove-logo" type="button" hidden>Remove logo</button>
+            </div>
+          </div>
+          <p class="privacy-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8 2.8 4v3.7c0 3.1 2.1 5.5 5.2 6.5 3.1-1 5.2-3.4 5.2-6.5V4L8 1.8Z" stroke="currentColor" stroke-width="1.3"/><path d="m5.7 7.9 1.5 1.5 3.2-3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Your images stay on your device.</p>
+        </div>
+
+        <aside class="preview-panel" aria-label="QR code preview">
+          <div class="preview-topline">
+            <div>
+              <span class="step-label">LIVE PREVIEW</span>
+              <h2>Your QR code</h2>
+            </div>
+            <span class="live-badge"><span></span> LIVE</span>
+          </div>
+          <div class="preview-stage">
+            <div class="qr-mount" id="qr-mount" aria-label="Generated QR code"></div>
+            <div class="preview-empty" id="preview-empty" hidden>
+              <span class="empty-mark" aria-hidden="true">⌁</span>
+              <span>Your code will appear here</span>
+            </div>
+          </div>
+          <p class="preview-caption" id="preview-caption">A little square with a lot to say.</p>
+          <p class="status-message" id="status-message" aria-live="polite" role="status"></p>
+          <div class="download-actions">
+            <button class="download-button primary-download" id="download-png" type="button" disabled>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download PNG
+            </button>
+            <button class="download-button secondary-download" id="download-svg" type="button" disabled>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download SVG
+            </button>
+          </div>
+          <p class="download-note"><span aria-hidden="true">✓</span> High quality <span>·</span> No watermark</p>
+          <div class="preview-tip">
+            <span class="tip-icon" aria-hidden="true">✦</span>
+            <p><strong>Pro tip</strong> — Test your QR code with your phone before printing.</p>
+          </div>
+        </aside>
+      </section>
+
+      <div class="ad-slot ad-slot-bottom" aria-label="Advertisement space">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <span class="ad-message">Reserved for a relevant offer or sponsor</span>
+        <span class="ad-size">RESPONSIVE</span>
+      </div>
+
+      <section class="how-to" aria-labelledby="how-title">
+        <div class="how-intro">
+          <span class="eyebrow">QUICK &amp; EASY</span>
+          <h2 id="how-title">Your QR code,<br />in three simple steps.</h2>
+          <p>Make sharing your website, message, or Wi-Fi as easy as a quick scan.</p>
+        </div>
+        <div class="how-steps">
+          <article class="how-step">
+            <span class="step-number">01</span>
+            <div class="step-illustration illustration-link" aria-hidden="true">↗</div>
+            <h3>Add your content</h3>
+            <p>Choose a website, type a message, or enter your Wi-Fi details. Your code updates as you go.</p>
+          </article>
+          <article class="how-step">
+            <span class="step-number">02</span>
+            <div class="step-illustration illustration-spark" aria-hidden="true">✳</div>
+            <h3>Make it yours</h3>
+            <p>Pick your colors, choose an export size, and add an optional logo to the center.</p>
+          </article>
+          <article class="how-step">
+            <span class="step-number">03</span>
+            <div class="step-illustration illustration-download" aria-hidden="true">↓</div>
+            <h3>Download &amp; share</h3>
+            <p>Save a crisp PNG or scalable SVG, then place it on your print, packaging, or screen.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="bottom-cta" aria-label="QR code generator summary">
+        <span class="cta-star" aria-hidden="true">✦</span>
+        <div>
+          <h2>Simple to make. Easy to scan.</h2>
+          <p>Your next great QR code is just a few clicks away.</p>
+        </div>
+        <a href="#" class="back-to-top">Back to generator <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#" aria-label="Proxii home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4z" stroke="currentColor" stroke-width="3"/><path d="M20 19h3v3h-3zM25 24h3v4h-3zM18 25h4v3h-4zM25 18h3v3h-3z" fill="currentColor"/></svg></span>
+        <span>Proxii</span>
+      </a>
+      <span>Made for sharing good things. © <span id="current-year"></span> Proxii</span>
+      <span class="footer-tagline">Create with a little more color <span aria-hidden="true">✦</span></span>
+    </footer>
+  </body>
+</html>
